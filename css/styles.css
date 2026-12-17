@@ -9,6 +9,10 @@
     --paper: #f5faff;
     --pale-blue: #eaf4fc;
     --soft-blue: #dcecf9;
+    --lavender: #b9a6e8;
+    --lavender-soft: #ece6fa;
+    --lavender-deep: #6d4db0;
+    --pink: #f4a9c9;
 }
 
 * {
@@ -47,6 +51,10 @@ h3 {
 .nav-link.active {
     color: #245f96 !important;
     font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--pink);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
 }
 
 .page-hero {
@@ -213,7 +221,7 @@ h3 {
 .key-points {
     padding: 17px 20px;
     background: #eaf4fc;
-    border-left: 4px solid #8bb9df;
+    border-left: 4px solid var(--lavender);
     border-radius: 0 10px 10px 0;
     color: #405f7b;
 }
@@ -330,6 +338,189 @@ h3 {
     background: var(--soft-blue);
     border: 1px solid var(--line);
     border-radius: 10px;
+}
+
+.workflow-step.is-active {
+    background: var(--soft-blue);
+    border-color: var(--blue-dark);
+}
+
+.topic-card .demo-line {
+    margin-bottom: 12px;
+    color: var(--blue-dark);
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.page-hero {
+    background:
+        radial-gradient(circle at 88% 15%, rgba(185, 166, 232, .38), transparent 40%),
+        radial-gradient(circle at 62% 105%, rgba(244, 169, 201, .30), transparent 35%),
+        radial-gradient(circle at 5% 100%, rgba(91, 155, 213, .25), transparent 40%),
+        linear-gradient(125deg, #e5f2fc, #d5eafa 65%, #c5e0f5);
+}
+
+
+
+
+
+
+
+
+
+.topic-card {
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+
+.topic-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--lavender);
+    box-shadow: 0 14px 30px rgba(45, 91, 130, .14);
+}
+
+.topic-card b,
+.content-panel > b {
+    color: var(--lavender-deep);
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background: var(--lavender-soft);
+    font-size: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .topic-card,
+    .topic-card:hover {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* ---- site-wide polish ---- */
+.navbar {
+    box-shadow: 0 2px 12px rgba(45, 91, 130, .08);
+}
+
+.nav-link:hover {
+    color: #245f96 !important;
+}
+
+.section-block > .container > h2::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 4px;
+    margin-top: 10px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--blue), var(--lavender), var(--pink));
+}
+
+.content-panel {
+    border-top: 3px solid #8bb9df;
+}
+
+.demo-panel {
+    border-top: 3px solid var(--lavender);
+}
+
+.example-panel pre {
+    padding: 16px 18px;
+    background: var(--ink);
+    border-radius: 12px;
+}
+
+.example-panel pre code {
+    color: #dcecf9;
+}
+
+.btn {
+    transition: transform .15s, box-shadow .15s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(45, 91, 130, .18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn,
+    .btn:hover {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* ---- colour accents: light blue base, pastel lavender and pink pops ---- */
+::selection {
+    background: #e3d9fa;
+}
+
+.navbar {
+    border-bottom: 2px solid;
+    border-image: linear-gradient(90deg, var(--blue), var(--lavender), var(--pink)) 1;
+}
+
+.site-footer {
+    border-top: 2px solid;
+    border-image: linear-gradient(90deg, var(--blue), var(--lavender), var(--pink)) 1;
+}
+
+.nav-link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--lavender);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
+main a:not(.btn):not(.topic-card) {
+    text-decoration-color: var(--pink);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: #7b63c2;
+    border-color: #7b63c2;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background: var(--lavender-soft);
+    border-color: var(--lavender-deep);
+    color: var(--lavender-deep);
+}
+
+.btn:focus-visible,
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--lavender);
+    box-shadow: 0 0 0 .25rem rgba(185, 166, 232, .35);
+}
+
+/* panel edges: explanation = blue, code = pink, demo = lavender */
+.example-panel {
+    border-top: 3px solid var(--pink);
+}
+
+.topic-card {
+    border-bottom: 3px solid #f8cfe1;
+}
+
+.topic-card:hover {
+    border-bottom-color: var(--lavender);
+}
+
+.plain-table th {
+    background: var(--lavender-soft);
+}
+
+.workflow-step.is-active {
+    background: var(--lavender-soft);
+    border-color: var(--lavender-deep);
 }
 
 @media (max-width: 767px) {
